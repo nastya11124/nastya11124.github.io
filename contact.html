@@ -181,7 +181,7 @@ https://templatemo.com/tm-591-villa-agency
               </div>
               <div class="col-lg-12">
                 <fieldset>
-                  <button type="submit" id="form-submit" class="orange-button">Send Message</button>
+                  <button type="submit" id="form-submit" class="orange-button" onclick="ym(114914499,'reachGoal','send_request')">Send Message</button>
                 </fieldset>
               </div>
             </div>
@@ -219,6 +219,19 @@ https://templatemo.com/tm-591-villa-agency
   <script src="assets/js/counter.js"></script>
   <script src="assets/js/custom.js"></script>
 
+  <script>
+    const form = document.getElementById('visit-form');
+    let formStarted = false;
+
+    if (form) {
+        form.addEventListener('input', function(event) {
+            if (!formStarted && event.target.value.trim() !== '') {
+                formStarted = true;
+                ym(114914499,'reachGoal','form_start');
+            }
+        });
+    }
+</script>
 </body>
 
 </html>
